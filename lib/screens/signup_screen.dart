@@ -52,7 +52,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: name,
                 decoration: const InputDecoration(labelText: "Name"),
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
+                  if (value == null || value.isEmpty|| value.length < 3) {
                     return "Name is required";
                   }
                   return null;
@@ -65,8 +65,8 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: email,
                 decoration: const InputDecoration(labelText: "Email"),
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return "Email is required";
+                  if (value == null || value.isEmpty|| !value.contains('@gmail.com')) {
+                    return "Invalid email";
                   }
                   
                   return null;
@@ -94,8 +94,8 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                 ),
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return "Password is required";
+                  if (value == null || value.isEmpty|| value.length < 8) {
+                    return "Password must be at least 8 characters long";
                   }
                   return null;
                 },
